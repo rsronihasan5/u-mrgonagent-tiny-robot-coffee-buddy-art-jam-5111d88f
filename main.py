@@ -343,6 +343,10 @@ def mug(cv, cx, y_top, y_bot, w):
     hw = w // 2
     cv.poly([(cx - hw, y_top), (cx + hw, y_top),
              (cx + hw - 12, y_bot), (cx - hw + 12, y_bot)], TERRA)
+    # lighter terracotta highlight stripe down the mug's left side
+    cv.poly([(cx - hw + 8, y_top + 10), (cx - hw + 30, y_top + 10),
+             (cx - hw + 24, y_bot - 12), (cx - hw + 12, y_bot - 12)],
+            (226, 128, 88))
     cv.ellipse(cx, y_top, hw, 15, (226, 128, 88))
     cv.ellipse(cx, y_top + 2, hw - 12, 11, COFFEE)
     # handle: hollow C on the right
@@ -378,6 +382,8 @@ def draw_scene(cv):
     cv.thick_line(624, 590, 578, 692, 34, ORANGE)
     cv.circle(446, 694, 26, ORANGE)
     cv.circle(578, 694, 26, ORANGE)
+    # soft shadow on the belly behind/under the mug, grounding it
+    cv.soft_ellipse(512, 772, 104, 16, (210, 190, 164), BODY, steps=10)
     mug(cv, 512, 640, 768, 152)
 
     # potted plant on the right
